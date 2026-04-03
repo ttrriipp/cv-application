@@ -1,5 +1,5 @@
-export default function Button({ value }) {
+export default function Button({ handleClick, children }) {
     return (
-        <button>{value}</button>
+        <button onClick={handleClick}>{children}</button>
     );
 }
