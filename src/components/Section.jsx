@@ -1,13 +1,14 @@
 import Button from './Button.jsx'
+import Info from './Info.jsx'
 import { useState } from 'react';
 
-export default function Section({ children }) {
+export default function Section({ header, infos }) {
     const [mode, setMode] = useState('read');
 
     function changeMode(e) {
         if (mode === 'read') {
             setMode('edit')
-            e.target.textContent = 'cancel'
+            e.target.textContent = 'submit'
         } else {
             setMode('read')
             e.target.textContent = 'edit'
@@ -16,9 +17,11 @@ export default function Section({ children }) {
 
     return (
         <section style={{ borderStyle: "dotted" }}>
-            {children}
+            <h3>{header}</h3>
+            {infos.map((info) => {
+                return <Info key={info} label={info} mode={mode}></Info>;
+            })}
             <Button handleClick={changeMode}>edit</Button>
-            <Button>submit</Button>
         </section>
     );
 }
